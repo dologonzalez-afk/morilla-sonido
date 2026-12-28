@@ -618,6 +618,32 @@ body.hasbar #det{padding-bottom:84px}
 body.hasbar.cartopen .obar{display:none}
 @media(min-width:900px){body.hasbar .obar{left:auto;right:24px;width:360px}}
 @media(max-width:760px){.thumbs{display:flex!important;padding:0 14px}.thumbs button{width:52px;height:52px}.dcart span{display:none}}
+
+.bx.prod .ov b{min-width:0;flex:1 1 auto}.bx.prod .ov span{flex:none}
+@media(max-width:1100px){.bx.prod .ov{flex-direction:column;align-items:flex-start;gap:2px}.bx.prod .ov b{max-width:100%}}
+
+/* capa 5: simple */
+.pnote{font-size:12px;color:var(--mute);margin-top:2px;line-height:1.3}
+.buy .pnote{font-size:13px;margin:-2px 0 10px}
+.walink{display:inline-flex;align-items:center;gap:8px;margin-top:16px;color:var(--ink);font-weight:600;text-decoration:none;font-size:15px}
+.walink svg{color:var(--g)}
+.hero .ctas .btn{min-width:240px}
+.tiles{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important;gap:10px!important}
+.tile{flex-direction:row!important;align-items:center;aspect-ratio:auto!important;min-height:0;border-radius:16px!important;padding:8px}
+.tile .im{position:static!important;flex:none;width:56px;height:56px;aspect-ratio:1!important;border-radius:12px;overflow:hidden}
+.tile img{padding:6%!important}
+.tile .arr{display:none!important}
+.tile b{padding:0 6px 0 12px!important;font-size:14px!important;margin:0!important}
+.tile small{display:none}
+.tile>b{flex:1}
+@media(max-width:760px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}.tile .im{width:48px;height:48px}.tile b{font-size:13px!important}}
+.quick.qside{display:none}
+@media(min-width:700px) and (max-width:1100px){.quick.qside{display:grid;margin-top:20px}.quick.qinfo{display:none}}
+
+.about h2{max-width:780px;margin:6px 0 18px}
+.about .abt{max-width:720px;display:grid;gap:12px;font-size:16px;line-height:1.6;color:var(--ink)}
+.about .abt p{margin:0}
+.about .ig a{color:var(--g);font-weight:700;text-decoration:none}
 </style>
 </head>
 <body>
@@ -765,11 +791,12 @@ function setQ(id,oi,d){
  if(d>0){toast('Agregado: '+byId[id].n);['#openCart','#bnCart'].forEach(s=>{const e=$(s);e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')})}
  syncCart();
 }
+function presNote(o){const t=(o&&o[0]||'').toLowerCase();if(o&&o[2]==='kit')return 'Precio por kit';const m=t.match(/(\d+)\s*unidad/);if(!m)return '';const n=+m[1];const c=/case/.test(t)?'case':/anvil/.test(t)?'anvil':'';return n>1?'Precio por '+(c||'pack')+' de '+n+' unidades':'Precio por unidad'+(c?' (viene en '+c+')':'')}
 function priceHtml(p,oi){
  if(!p.o.length)return '<div class="price">Consultar</div>';
- const o=optOf(p,oi);
+ const o=optOf(p,oi);const pn=presNote(o);
  const off=p.old&&oi===0&&p.old>o[1]?Math.round((1-o[1]/p.old)*100):0;
- return '<div class="price">'+esc(fmt(o[1]))+(o[2]?' <small>/ '+esc(o[2])+'</small>':'')+(off?'<s>'+esc(fmt(p.old))+'</s><em>−'+off+'%</em>':'')+'</div>';
+ return '<div class="price">'+esc(fmt(o[1]))+(o[2]?' <small>/ '+esc(o[2])+'</small>':'')+(off?'<s>'+esc(fmt(p.old))+'</s><em>−'+off+'%</em>':'')+'</div>'+(pn?'<div class="pnote">'+esc(pn)+'</div>':'');
 }
 function actHtml(p,oi){
  const q=qOf(keyOf(p.id,oi));
@@ -833,12 +860,13 @@ function home(){
  const cab=(SECS.find(s=>s.s==='Cabezales móviles')||{items:[]}).items.slice(0,14);
  const fp=id=>byId[id];const pt=(p,cls,tg)=>p?'<button class="bx prod '+cls+'" data-open="'+p.id+'" aria-label="Ver '+esc(p.n)+'">'+im(p._k,p.n,false)+(tg?'<span class="tg'+(tg==='Oferta'?' off':'')+'">'+tg+'</span>':'')+'<span class="ov"><b>'+esc(p.n)+'</b><span>'+esc(fmt(p._p))+'</span></span></button>':'';
  const ofr=of[0];
- return '<section class="hero wrap"><div class="bento"><div class="bx main"><div class="lab">Iluminación profesional · Venta de equipos</div><h1>Todo para tu escenario, <span>con pedido por WhatsApp</span></h1><p>Cabezales, láser, wash, strobos, efectos, consolas DMX, truss y escenarios. Elegí los equipos, sumalos al pedido y te respondemos con disponibilidad y forma de pago.</p><div class="ctas"><a class="btn" href="#todo">Ver catálogo completo</a><a class="btn sec" href="'+waLink('Hola Morilla Sonido! Quiero hacer una consulta.')+'" target="_blank" rel="noopener">'+ICO_WA+'Hablar por WhatsApp</a></div><div class="stats"><span><b>'+P.length+'</b>equipos</span><span><b>'+SECS.length+'</b>categorías</span><span><b>'+P.filter(p=>p.man).length+'</b>con manual</span></div><div class="chipcta"><i></i>Respondemos los pedidos por WhatsApp</div></div>'+pt(fp('p001'),'w','Destacado')+pt(ofr||fp('p010'),'',ofr?'Oferta':'')+pt(fp('p024'),'','Nuevo en catálogo'.slice(0,0))+'</div></section>'+
+ return '<section class="hero wrap"><div class="bento"><div class="bx main"><div class="lab">Iluminación profesional · Venta de equipos</div><h1>Todo para tu escenario, <span>con pedido por WhatsApp</span></h1><p>Elegí los equipos, sumalos al pedido y mandalo por WhatsApp. Te respondemos con disponibilidad y forma de pago.</p><div class="ctas"><a class="btn" href="#todo">Ver todos los equipos</a></div><a class="walink" href="'+waLink('Hola Morilla Sonido! Quiero hacer una consulta.')+'" target="_blank" rel="noopener">'+ICO_WA+'¿Dudas? Escribinos por WhatsApp</a></div>'+pt(fp('p001'),'w','Destacado')+pt(ofr||fp('p010'),'',ofr?'Oferta':'')+pt(fp('p024'),'','Nuevo en catálogo'.slice(0,0))+'</div></section>'+
  (rec.length?rail('Vistos recientemente','Seguí donde quedaste',rec):'')+
- '<section class="block wrap"><div class="bh"><div><div class="lab">Comprá por categoría</div><h2>¿Qué estás buscando?</h2></div><a href="#todo">Ver todo →</a></div><div class="tiles">'+SECS.map((s,i)=>'<a class="tile rv'+(i<2?' big':'')+'" href="#c-'+s.slug+'"><div class="im">'+im(s.items[0]._k,s.s)+'</div><span class="arr">→</span><b>'+esc(s.s)+'</b><small>'+s.items.length+' equipos</small></a>').join('')+'</div></section>'+
+ '<section class="block wrap"><div class="bh"><div><div class="lab">Comprá por categoría</div><h2>¿Qué estás buscando?</h2></div><a href="#todo">Ver todo →</a></div><div class="tiles">'+SECS.map((s,i)=>'<a class="tile rv" href="#c-'+s.slug+'"><div class="im">'+im(s.items[0]._k,s.s)+'</div><span class="arr">→</span><b>'+esc(s.s)+'</b><small>'+s.items.length+' equipos</small></a>').join('')+'</div></section>'+
  rail('Ofertas','Precios especiales',of,'todo?of')+
  rail('Con video y fixture grandMA2','Listos para programar',vf,'todo?vid,fx')+
- rail('Cabezales móviles','Los más pedidos',cab,'c-cabezales-moviles');
+ rail('Cabezales móviles','Los más pedidos',cab,'c-cabezales-moviles')+
+ '<section class="block wrap about" id="nosotros"><div class="lab">Quiénes somos</div><h2>Sabemos lo que vendemos porque trabajamos con eso.</h2><div class="abt"><p>Hace 15 años que hacemos producción técnica para eventos: sonido, iluminación, pantallas LED y escenarios. Con esa experiencia, hace 2 años empezamos a vender equipos de iluminación profesional. Somos vendedores oficiales de Sanyi Lights.</p><p>Somos de Chascomús y tenemos depósito ahí y en la Ciudad de Buenos Aires.</p><p>Contanos qué necesitás y te ayudamos a elegir el equipo justo. En cada producto vas a encontrar fotos y características y, en muchos, también video, manual y fixture para grandMA2.</p><p>Armá tu pedido en la web y lo cerramos por WhatsApp. Despachamos en menos de 48 horas hábiles.</p><p class="ig"><a href="https://www.instagram.com/morillasonido/" target="_blank" rel="noopener">@morillasonido en Instagram</a></p></div></section>';
 }
 function list(){
  let items,title,sub='',crumbs='<a href="#">Inicio</a> › ';
@@ -915,11 +943,11 @@ function detail(id){
  [['Consumo',/consumo|potencia/i],['Canales DMX',/canales dmx/i],['Protección',/protecci/i],['Peso',/peso/i]].forEach(([l,re])=>{const v=pick(re);if(v)quick.push('<div><span>'+l+'</span><b>'+esc(v)+'</b></div>')});
  if(p.o[0]&&p.o[0][0])quick.unshift('<div><span>Presentación</span><b>'+esc(p.o[0][0])+'</b></div>');
  $('#det').innerHTML='<div class="dtop"><a class="back" href="#c-'+slug(p.s)+'" data-close>‹ <span>'+esc(p.s)+'</span></a><div class="dtr"><button class="dcart" data-bn="cart" aria-label="Ver pedido">'+ICO_CART+'<b id="cnt3" data-n="'+units()+'">'+units()+'</b><span>Pedido</span></button><button class="x" data-close aria-label="Cerrar">×</button></div></div>'+
- '<div class="dmain"><div><div class="galw"><div class="gal" id="gal">'+sl.map(x=>x.v?x.h:im(x.k,p.n,x.i>0)).join('')+'</div>'+(sl.length>1?'<button class="gnav l" data-gs="-1" aria-label="Anterior">‹</button><button class="gnav r" data-gs="1" aria-label="Siguiente">›</button><div class="dots">'+sl.map((_,i)=>'<i class="'+(i?'':'on')+'"></i>').join('')+'</div>':'')+(vi>=0?'<button class="gvb" data-g="'+vi+'">▶ Ver video</button>':'')+'</div>'+(sl.length>1?'<div class="thumbs">'+sl.map((x,i)=>'<button data-g="'+i+'" class="'+(i?'':'on')+(x.v?' tv':'')+'" aria-label="'+(x.v?'Video':'Foto '+(i+1))+'">'+im(x.v?ph[0]:x.k,'')+(x.v?'<span>▶</span>':'')+'</button>').join('')+'</div>':'')+'</div>'+
+ '<div class="dmain"><div><div class="galw"><div class="gal" id="gal">'+sl.map(x=>x.v?x.h:im(x.k,p.n,x.i>0)).join('')+'</div>'+(sl.length>1?'<button class="gnav l" data-gs="-1" aria-label="Anterior">‹</button><button class="gnav r" data-gs="1" aria-label="Siguiente">›</button><div class="dots">'+sl.map((_,i)=>'<i class="'+(i?'':'on')+'"></i>').join('')+'</div>':'')+(vi>=0?'<button class="gvb" data-g="'+vi+'">▶ Ver video</button>':'')+'</div>'+(sl.length>1?'<div class="thumbs">'+sl.map((x,i)=>'<button data-g="'+i+'" class="'+(i?'':'on')+(x.v?' tv':'')+'" aria-label="'+(x.v?'Video':'Foto '+(i+1))+'">'+im(x.v?ph[0]:x.k,'')+(x.v?'<span>▶</span>':'')+'</button>').join('')+'</div>':'')+(quick.length?'<div class="quick qside">'+quick.join('')+'</div>':'')+'</div>'+
  '<div class="info" data-box><div class="lab">'+esc(p.s)+'</div><h1>'+esc(p.n)+'</h1>'+(()=>{const a=[];if(p.m)a.push('Modelo '+esc(p.m));if(p.ds)a.push(esc(p.ds));if((p.x||[]).length)a.push(esc(p.x.join(' · ')));return a.length?'<div class="mdl">'+a.join(' · ')+'</div>':''})()+(b.length?'<div class="pbdg">'+b.join('')+'</div>':'')+
  '<div class="buy">'+(p.o.length>1?'<label>Presentación'+optSel(p)+'</label>':'')+'<div data-price>'+priceHtml(p,0)+'</div><div class="act" data-act="'+p.id+'">'+actHtml(p,0)+'</div><a class="wab" target="_blank" rel="noopener" href="'+waLink('Hola! Quiero consultar por '+p.n+(p.m?' ('+p.m+')':''))+'">'+ICO_WA+'Consultar por WhatsApp</a></div>'+
  '<ul class="perks"><li>Despachamos en menos de 48 hs hábiles. Envíos a todo el país y te cotizamos el flete con el pedido.</li><li>Pagás en efectivo o transferencia, en USD o en pesos.</li><li>Te confirmamos stock y entrega por WhatsApp antes de pagar.</li></ul>'+
- (quick.length?'<div class="quick">'+quick.join('')+'</div>':'')+'</div></div>'+
+ (quick.length?'<div class="quick qinfo">'+quick.join('')+'</div>':'')+'</div></div>'+
  '<div class="tabs"><div class="tl" role="tablist">'+tabs.map((t,i)=>'<button role="tab" data-tab="'+t[0]+'" aria-selected="'+(i===0)+'">'+t[1]+'</button>').join('')+'</div>'+tabs.map((t,i)=>'<div class="tp'+(i?'':' on')+'" data-tp="'+t[0]+'" role="tabpanel">'+t[2]+'</div>').join('')+'</div>'+
  (relS.length?'<div class="dsec"><div class="bh"><div><div class="lab">Seguí mirando</div><h2>También en '+esc(p.s)+'</h2></div><a href="#c-'+slug(p.s)+'" data-close>Ver todos →</a></div><div class="rail">'+relS.map(card).join('')+'</div></div>':'')+
  '<div class="mbar" data-box>'+(p.o.length>1?'':'')+'<div data-price>'+priceHtml(p,0)+'</div><div class="act" data-act="'+p.id+'">'+actHtml(p,0)+'</div></div>';
