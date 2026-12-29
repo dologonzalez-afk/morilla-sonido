@@ -668,7 +668,7 @@ body.hasbar.cartopen .obar{display:none}
  </div>
  <div class="wrap"><nav class="secs" id="nav" aria-label="Categorías"></nav></div>
 </header>
-<div class="trust" aria-label="Beneficios"><div class="wrap"><div class="mq"><span>Envíos a <b>todo el país</b></span><span>Despacho en <b>menos de 48 hs hábiles</b></span><span>Pagás en <b>efectivo o transferencia</b></span><span>Pedido y consultas por <b>WhatsApp</b></span><span>Precios en <b>USD</b>, también en pesos</span><span>Manuales y fixtures <b>grandMA2</b></span><span>Equipos con <b>video</b> de muestra</span><span aria-hidden="true" style="display:contents"><span>Envíos a <b>todo el país</b></span><span>Despacho en <b>menos de 48 hs hábiles</b></span><span>Pagás en <b>efectivo o transferencia</b></span><span>Pedido y consultas por <b>WhatsApp</b></span><span>Precios en <b>USD</b>, también en pesos</span><span>Manuales y fixtures <b>grandMA2</b></span><span>Equipos con <b>video</b> de muestra</span></span></div></div></div>
+<div class="trust" aria-label="Beneficios"><div class="wrap"><div class="mq"><span>Envíos a <b>todo el país</b></span><span>Despacho en <b>menos de 48 hs hábiles</b></span><span>Pagás en <b>efectivo o transferencia</b></span><span>Pedido y consultas por <b>WhatsApp</b></span><span>Precios en <b>USD</b>, no incluyen <b>IVA</b></span><span>Manuales y fixtures <b>grandMA2</b></span><span>Equipos con <b>video</b> de muestra</span><span aria-hidden="true" style="display:contents"><span>Envíos a <b>todo el país</b></span><span>Despacho en <b>menos de 48 hs hábiles</b></span><span>Pagás en <b>efectivo o transferencia</b></span><span>Pedido y consultas por <b>WhatsApp</b></span><span>Precios en <b>USD</b>, no incluyen <b>IVA</b></span><span>Manuales y fixtures <b>grandMA2</b></span><span>Equipos con <b>video</b> de muestra</span></span></div></div></div>
 
 <main id="view"><div class="wrap" style="padding-top:24px"><div class="grid"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div></main>
 
@@ -679,7 +679,7 @@ body.hasbar.cartopen .obar{display:none}
    <li>Todos los precios están expresados en dólares estadounidenses.</li>
    <li>Se puede abonar en pesos al valor del dólar del momento (consultar cotización).</li>
    <li>Medios de pago: únicamente efectivo o transferencia.</li>
-   <li>Hacemos envíos a todo el país. Despachamos en menos de 48 hs hábiles.</li>
+   <li>Hacemos envíos a todo el país. Despachamos en menos de 48 hs hábiles.</li><li>Los precios están en USD y no incluyen IVA.</li>
    <li>Las imágenes son meramente ilustrativas.</li></ul></div>
   <div><div class="lab">Contacto</div><p>Martín Morilla<br><span class="mono">WhatsApp 11 2170-8187</span><br>Instagram <a href="https://www.instagram.com/morillasonido/">@morillasonido</a></p></div>
  </div>
@@ -699,7 +699,7 @@ body.hasbar.cartopen .obar{display:none}
   <div class="phd"><h2>Tu pedido<small id="cunits"></small></h2><button class="x" data-close aria-label="Cerrar">×</button></div>
   <div class="items" id="items"></div>
   <div class="foot" id="cfoot">
-   <div class="tot"><span>Total <small style="font-weight:500;opacity:.7">+ IVA</small></span><span id="tot">0 USD</span></div>
+   <div class="tot"><span>Total</span><span id="tot">0 USD</span></div>
    <div class="cdata"><div class="ct">Tus datos para el pedido</div>
    <div class="c2"><label class="cf"><span>Nombre</span><input id="cname" placeholder="Ej: Juan Pérez" autocomplete="name" enterkeyhint="next"></label>
    <label class="cf"><span>Localidad</span><input id="cloc" placeholder="Ej: Mar del Plata" autocomplete="address-level2" enterkeyhint="done"></label></div>
@@ -796,7 +796,7 @@ function priceHtml(p,oi){
  if(!p.o.length)return '<div class="price">Consultar</div>';
  const o=optOf(p,oi);const pn=presNote(o);
  const off=p.old&&oi===0&&p.old>o[1]?Math.round((1-o[1]/p.old)*100):0;
- return '<div class="price">'+esc(fmt(o[1]))+(o[2]?' <small>/ '+esc(o[2])+'</small>':'')+(off?'<s>'+esc(fmt(p.old))+'</s><em>−'+off+'%</em>':'')+'</div>'+'<div class="pnote">'+esc(pn?pn+' + IVA':'Precio + IVA')+'</div>';
+ return '<div class="price">'+esc(fmt(o[1]))+(o[2]?' <small>/ '+esc(o[2])+'</small>':'')+(off?'<s>'+esc(fmt(p.old))+'</s><em>−'+off+'%</em>':'')+'</div>'+(pn?'<div class="pnote">'+esc(pn)+'</div>':'');
 }
 function actHtml(p,oi){
  const q=qOf(keyOf(p.id,oi));
@@ -833,7 +833,7 @@ function orderText(){
  const nm=$('#cname').value.trim(),lc=$('#cloc').value.trim(),nt=$('#cnote').value.trim();
  let t='Hola Morilla Sonido! Quiero hacer este pedido:\n\n';
  cart.forEach(c=>{const p=byId[c.id],o=optOf(p,c.oi);t+='• '+c.q+' x '+p.n+(p.m?' ('+p.m+')':'')+(o[0]?' – '+o[0]:'')+' – '+fmt(o[1]*c.q)+'\n'});
- t+='\nTotal: '+fmt(total())+' + IVA\n';
+ t+='\nTotal: '+fmt(total())+'\n';
  if(nm)t+='\nNombre: '+nm;
  if(lc)t+='\nLocalidad: '+lc;
  if(cdel)t+='\nEntrega: '+(cdel==='Envío'?'Envío a domicilio':'Retiro');
