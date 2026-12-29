@@ -699,7 +699,7 @@ body.hasbar.cartopen .obar{display:none}
   <div class="phd"><h2>Tu pedido<small id="cunits"></small></h2><button class="x" data-close aria-label="Cerrar">×</button></div>
   <div class="items" id="items"></div>
   <div class="foot" id="cfoot">
-   <div class="tot"><span>Total</span><span id="tot">0 USD</span></div>
+   <div class="tot"><span>Total <small style="font-weight:500;opacity:.7">+ IVA</small></span><span id="tot">0 USD</span></div>
    <div class="cdata"><div class="ct">Tus datos para el pedido</div>
    <div class="c2"><label class="cf"><span>Nombre</span><input id="cname" placeholder="Ej: Juan Pérez" autocomplete="name" enterkeyhint="next"></label>
    <label class="cf"><span>Localidad</span><input id="cloc" placeholder="Ej: Mar del Plata" autocomplete="address-level2" enterkeyhint="done"></label></div>
@@ -796,7 +796,7 @@ function priceHtml(p,oi){
  if(!p.o.length)return '<div class="price">Consultar</div>';
  const o=optOf(p,oi);const pn=presNote(o);
  const off=p.old&&oi===0&&p.old>o[1]?Math.round((1-o[1]/p.old)*100):0;
- return '<div class="price">'+esc(fmt(o[1]))+(o[2]?' <small>/ '+esc(o[2])+'</small>':'')+(off?'<s>'+esc(fmt(p.old))+'</s><em>−'+off+'%</em>':'')+'</div>'+(pn?'<div class="pnote">'+esc(pn)+'</div>':'');
+ return '<div class="price">'+esc(fmt(o[1]))+(o[2]?' <small>/ '+esc(o[2])+'</small>':'')+(off?'<s>'+esc(fmt(p.old))+'</s><em>−'+off+'%</em>':'')+'</div>'+'<div class="pnote">'+esc(pn?pn+' + IVA':'Precio + IVA')+'</div>';
 }
 function actHtml(p,oi){
  const q=qOf(keyOf(p.id,oi));
@@ -833,7 +833,7 @@ function orderText(){
  const nm=$('#cname').value.trim(),lc=$('#cloc').value.trim(),nt=$('#cnote').value.trim();
  let t='Hola Morilla Sonido! Quiero hacer este pedido:\n\n';
  cart.forEach(c=>{const p=byId[c.id],o=optOf(p,c.oi);t+='• '+c.q+' x '+p.n+(p.m?' ('+p.m+')':'')+(o[0]?' – '+o[0]:'')+' – '+fmt(o[1]*c.q)+'\n'});
- t+='\nTotal: '+fmt(total())+'\n';
+ t+='\nTotal: '+fmt(total())+' + IVA\n';
  if(nm)t+='\nNombre: '+nm;
  if(lc)t+='\nLocalidad: '+lc;
  if(cdel)t+='\nEntrega: '+(cdel==='Envío'?'Envío a domicilio':'Retiro');
@@ -946,7 +946,7 @@ function detail(id){
  '<div class="dmain"><div><div class="galw"><div class="gal" id="gal">'+sl.map(x=>x.v?x.h:im(x.k,p.n,x.i>0)).join('')+'</div>'+(sl.length>1?'<button class="gnav l" data-gs="-1" aria-label="Anterior">‹</button><button class="gnav r" data-gs="1" aria-label="Siguiente">›</button><div class="dots">'+sl.map((_,i)=>'<i class="'+(i?'':'on')+'"></i>').join('')+'</div>':'')+(vi>=0?'<button class="gvb" data-g="'+vi+'">▶ Ver video</button>':'')+'</div>'+(sl.length>1?'<div class="thumbs">'+sl.map((x,i)=>'<button data-g="'+i+'" class="'+(i?'':'on')+(x.v?' tv':'')+'" aria-label="'+(x.v?'Video':'Foto '+(i+1))+'">'+im(x.v?ph[0]:x.k,'')+(x.v?'<span>▶</span>':'')+'</button>').join('')+'</div>':'')+(quick.length?'<div class="quick qside">'+quick.join('')+'</div>':'')+'</div>'+
  '<div class="info" data-box><div class="lab">'+esc(p.s)+'</div><h1>'+esc(p.n)+'</h1>'+(()=>{const a=[];if(p.m)a.push('Modelo '+esc(p.m));if(p.ds)a.push(esc(p.ds));if((p.x||[]).length)a.push(esc(p.x.join(' · ')));return a.length?'<div class="mdl">'+a.join(' · ')+'</div>':''})()+(b.length?'<div class="pbdg">'+b.join('')+'</div>':'')+
  '<div class="buy">'+(p.o.length>1?'<label>Presentación'+optSel(p)+'</label>':'')+'<div data-price>'+priceHtml(p,0)+'</div><div class="act" data-act="'+p.id+'">'+actHtml(p,0)+'</div><a class="wab" target="_blank" rel="noopener" href="'+waLink('Hola! Quiero consultar por '+p.n+(p.m?' ('+p.m+')':''))+'">'+ICO_WA+'Consultar por WhatsApp</a></div>'+
- '<ul class="perks"><li>Despachamos en menos de 48 hs hábiles. Envíos a todo el país y te cotizamos el flete con el pedido.</li><li>Pagás en efectivo o transferencia, en USD o en pesos.</li><li>Te confirmamos stock y entrega por WhatsApp antes de pagar.</li></ul>'+
+ '<ul class="perks"><li>Despachamos en menos de 48 hs hábiles. Envíos a todo el país y te cotizamos el flete con el pedido.</li><li>Pagás en efectivo o transferencia, en USD o en pesos. Los precios no incluyen IVA.</li><li>Te confirmamos stock y entrega por WhatsApp antes de pagar.</li></ul>'+
  (quick.length?'<div class="quick qinfo">'+quick.join('')+'</div>':'')+'</div></div>'+
  '<div class="tabs"><div class="tl" role="tablist">'+tabs.map((t,i)=>'<button role="tab" data-tab="'+t[0]+'" aria-selected="'+(i===0)+'">'+t[1]+'</button>').join('')+'</div>'+tabs.map((t,i)=>'<div class="tp'+(i?'':' on')+'" data-tp="'+t[0]+'" role="tabpanel">'+t[2]+'</div>').join('')+'</div>'+
  (relS.length?'<div class="dsec"><div class="bh"><div><div class="lab">Seguí mirando</div><h2>También en '+esc(p.s)+'</h2></div><a href="#c-'+slug(p.s)+'" data-close>Ver todos →</a></div><div class="rail">'+relS.map(card).join('')+'</div></div>':'')+
