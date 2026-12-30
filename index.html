@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="es-AR">
 <head>
+<!-- Google Analytics (Morilla Sonido) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y5BCRQLVL9"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Y5BCRQLVL9');</script>
 <meta charset="utf-8">
 <link rel="icon" href="logo.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1066,6 +1069,18 @@ fetch('products.json').then(r=>r.json()).then(d=>{
  if(PACKED)loadPacks();
 }).catch(()=>{$('#view').innerHTML='<p class="empty">No se pudo cargar el catálogo.</p>'});
 }
+</script>
+<script>
+/* Aviso de cada clic en WhatsApp: Google Analytics (y el píxel de Meta, cuando esté instalado) */
+document.addEventListener('click',function(e){
+ var a=e.target.closest&&e.target.closest('a[href^="https://wa.me/"]');
+ if(!a||e.defaultPrevented)return;
+ var tipo=a.id==='wa'?'pedido':a.classList.contains('wab')?'consulta_producto':a.classList.contains('walink')?'consulta_general':'otra_consulta';
+ var p={method:'whatsapp',lead_type:tipo};
+ if(tipo==='pedido'){var t=document.getElementById('tot');var v=t?parseFloat(t.textContent.replace(/[^0-9,]/g,'').replace(',','.')):NaN;if(!isNaN(v)){p.value=v;p.currency='USD'}}
+ if(window.gtag)gtag('event','generate_lead',p);
+ if(window.fbq)fbq('track','Contact',{content_category:tipo});
+});
 </script>
 </body>
 </html>
